@@ -3,13 +3,12 @@ import Detail from "./pages/detail";
 import Favorites from "./pages/favorites";
 import Home from "./pages/home";
 import NotFound from "./pages/notfound";
-import "./App.css";
 
 function App() {
   return (
     <>
       <nav>
-        <NavLink to="/">Home</NavLink>
+        <NavLink to="/" className="text-3xl font-bold text-blue-600">Home</NavLink>
         <NavLink to="/favorites">Favorites</NavLink>
       </nav>
       <Routes>
