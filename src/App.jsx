@@ -8,7 +8,7 @@ function App() {
   return (
     <>
       <nav>
-        <NavLink to="/" className="text-3xl font-bold text-blue-600">Home</NavLink>
+        <NavLink to="/">Home</NavLink>
         <NavLink to="/favorites">Favorites</NavLink>
       </nav>
       <Routes>
