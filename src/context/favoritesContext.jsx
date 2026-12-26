@@ -1,36 +1,51 @@
-import { createContext, useContext, useState } from "react"
+import { createContext, useContext, useState, useEffect } from "react";
 
-const FavoritesContext = createContext(null)
+const FavoritesContext = createContext(null);
+const STORAGE_KEY = "Favorites";
+
+function loadFavorites() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (err) {
+      return [];
+    }
+  }
 
 export function FavoritesProvider({ children }) {
-  const [Favorites, setFavorites] = useState([])
+  const [favorites, setFavorites] = useState(loadFavorites);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+  }, [favorites]);
 
   function toggleFavorite(movie) {
-    const exists = Favorites.some((m) => m.id === movie.id)
+    const exists = favorites.some((m) => m.id === movie.id);
     if (exists) {
-      setFavorites(Favorites.filter((m) => m.id !== movie.id))
+      setFavorites(favorites.filter((m) => m.id !== movie.id));
     } else {
-      setFavorites([...Favorites, movie])
+      setFavorites([...favorites, movie]);
     }
   }
 
   function isFavorite(id) {
-    return Favorites.some((m) => m.id === id)
+    return favorites.some((m) => m.id === id);
   }
 
-  const value = { Favorites, toggleFavorite, isFavorite }
+  const value = { favorites, toggleFavorite, isFavorite };
 
   return (
     <FavoritesContext.Provider value={value}>
       {children}
     </FavoritesContext.Provider>
-  )
+  );
 }
 
 export function useFavorites() {
-  const context = useContext(FavoritesContext)
+  const context = useContext(FavoritesContext);
   if (!context) {
-    throw new Error("useFavorites must be used inside FavoritesProvider")
+    throw new Error("useFavorites must be used inside FavoritesProvider");
   }
-  return context
+  return context;
 }
