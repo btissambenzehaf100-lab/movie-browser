@@ -1,34 +1,56 @@
 import { useState, useEffect } from "react";
-import { getPopular } from "../api/movies";
+import { getPopular, searchMovies } from "../api/movies";
 import MovieCard from "../components/MovieCard";
+import { useSearchParams } from "react-router";
 
 function Home() {
-const [popular, setPopular] = useState([]);
-const [loading, setLoading] = useState(true);
-const [error, setError] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query = searchParams.get("q") ?? "";
+  const [popular, setPopular] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-useEffect(() => {
+  useEffect(() => {
     setLoading(true);
     setError(null);
-    getPopular()
-    .then((data) => setPopular(data))
-    .catch((err) => setError(err.message))
-    .finally(() => setLoading(false));
-}, []);
 
-if (loading) return <p>Loading Movies ...</p>;
-if (error) return <p role="alert">Something went wrong: {error}</p>;
-if (popular.length === 0) return <p>No movies found</p>;
+    const request = query.trim() ? searchMovies(query.trim()) : getPopular();
 
-return (
-    <div className="grid grid-cols-2 gap-4 p-4 md:grid-cols-4">
-    {popular.map((m) => (
-        <MovieCard key={m.id} movie={m}/>
-    ))}
-</div>
-);
+    request
+      .then((data) => setPopular(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, [query]);
+
+  function handleChange(event) {
+    setSearchParams({ q: event.target.value });
+  }
+
+  return (
+    <div className="p-4">
+      <label htmlFor="search" className="sr-only">
+        Search movies
+      </label>
+      <input
+        id="search"
+        type="search"
+        value={query}
+        onChange={handleChange}
+        placeholder="Search movies..."
+        className="mb-4 w-full rounded-lg border border-gray-300 p-2"
+      />
+
+      {loading && <p>Loading movies ...</p>}
+      {error && <p role="alert">Something went wrong: {error}</p>}
+      {!loading && !error && popular.length === 0 && <p>No movies found</p>}
+
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {popular.map((m) => (
+          <MovieCard key={m.id} movie={m} />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default Home;
-
-
