@@ -26,8 +26,13 @@ function Home() {
     setSearchParams({ q: event.target.value });
   }
 
+  useEffect(() => {
+  document.title = "Home"
+}, [])
+
   return (
     <div className="p-4">
+        <h1 className="sr-only">Popular movies</h1>
       <label htmlFor="search" className="sr-only">
         Search movies
       </label>

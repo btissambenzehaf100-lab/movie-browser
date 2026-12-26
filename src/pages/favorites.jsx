@@ -1,9 +1,14 @@
-import { Link } from "react-router"
-import { useFavorites } from "../context/favoritesContext"
-import MovieCard from "../components/MovieCard"
+import { Link } from "react-router";
+import { useFavorites } from "../context/favoritesContext";
+import MovieCard from "../components/MovieCard";
+import { useEffect } from "react";
 
 function Favorites() {
-  const { favorites } = useFavorites()
+  const { favorites } = useFavorites();
+
+  useEffect(() => {
+    document.title = "Favorites";
+  }, []);
 
   if (favorites.length === 0) {
     return (
@@ -14,7 +19,7 @@ function Favorites() {
           Find movies to add
         </Link>
       </div>
-    )
+    );
   }
 
   return (
@@ -30,7 +35,7 @@ function Favorites() {
         ))}
       </div>
     </div>
-  )
+  );
 }
 
-export default Favorites
+export default Favorites;
