@@ -17,6 +17,8 @@ function MovieCard({ movie }) {
           <img
             src={POSTER_BASE + movie.poster_path}
             alt={"poster of " + movie.title}
+            width="500"
+            height="750"
             className="aspect-[2/3] w-full object-cover"
           />
         ) : (

@@ -45,7 +45,9 @@ function Detail() {
           <img
             src={COVER_BASE + movie.poster_path}
             alt={"poster of " + movie.title}
-            className="w-full rounded-lg md:w-64"
+            width="500"
+            height="750"
+            className="w-full rounded-lg md:w-64 h-auto"
           />
         ) : (
           <div className="flex h-96 w-full items-center justify-center rounded-lg bg-gray-200 text-gray-500 md:w-64">
