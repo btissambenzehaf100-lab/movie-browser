@@ -3,7 +3,7 @@ import { useFavorites } from "../context/favoritesContext";
 
 const POSTER_BASE = "https://image.tmdb.org/t/p/w500";
 
-function MovieCard({ movie }) {
+function MovieCard({ movie, index }) {
   const year = movie.release_date
     ? movie.release_date.slice(0, 4)
     : "Unknown year";
@@ -19,6 +19,7 @@ function MovieCard({ movie }) {
             alt={"poster of " + movie.title}
             width="500"
             height="750"
+            loading={index < 4 ? "eager" : "lazy"}
             className="aspect-[2/3] w-full object-cover"
           />
         ) : (

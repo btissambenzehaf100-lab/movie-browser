@@ -50,8 +50,8 @@ function Home() {
       {!loading && !error && popular.length === 0 && <p>No movies found</p>}
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {popular.map((m) => (
-          <MovieCard key={m.id} movie={m} />
+        {popular.map((m, index) => (
+          <MovieCard key={m.id} movie={m} index={index}/>
         ))}
       </div>
     </div>
